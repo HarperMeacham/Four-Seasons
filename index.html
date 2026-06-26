@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>Fireside Fund — Investment Opportunities</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300;400;500;600&family=Mulish:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --navy:#203643; --navy2:#2a4655; --navy3:#37576a;
+    --gold:#dbba5d; --gold2:#e7cd82;
+    --slate:#738c8f; --mist:#9fb1b3;
+    --paper:#f4f3f3; --card:#fffffe; --line:#e4e2e0;
+    --ink:#203643; --ink2:#51666b;
+    --good:#3f7d5e; --bad:#bb5f48;
+    --shadow:0 1px 3px rgba(32,54,67,.06),0 8px 24px rgba(32,54,67,.05);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:'Mulish',system-ui,sans-serif;background:var(--paper);color:var(--ink);
+       -webkit-font-smoothing:antialiased;line-height:1.5}
+  h1,h2,h3,.jost{font-family:'Hanken Grotesk',sans-serif;font-weight:300;letter-spacing:.01em}
+  .label{font-size:11px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--gold)}
+  .wrap{max-width:1100px;margin:0 auto;padding:0 28px}
+  a{color:inherit;text-decoration:none}
+
+  .topbar{background:var(--navy);color:#fff;padding:14px 0}
+  .topbar .wrap{display:flex;align-items:center;justify-content:space-between}
+  .brand{display:flex;align-items:center;gap:13px}
+  .mark{width:34px;height:34px;border:1.5px solid rgba(255,255,255,.55);display:flex;
+        align-items:flex-end;justify-content:flex-start;padding:4px;position:relative}
+  .mark b{font-family:'Mulish';font-weight:700;color:var(--gold);font-size:18px;line-height:.8}
+  .mark s{position:absolute;top:5px;right:5px;font-size:9px;color:#fff;text-decoration:none;font-weight:600}
+  .mark i{position:absolute;bottom:4px;left:5px;width:11px;height:2px;background:var(--gold)}
+  .wordmark{font-family:'Mulish';font-weight:700;letter-spacing:.22em;font-size:13px}
+  .wordmark span{font-weight:400;color:var(--mist);letter-spacing:.32em;font-size:11px;display:block;margin-top:1px}
+  .topbar .tag{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--mist);font-weight:600}
+
+  /* hero band */
+  .hero{background:var(--navy);color:#fff;padding:54px 0 60px;position:relative;overflow:hidden}
+  .hero .label{color:var(--gold2)}
+  .hero h1{font-size:44px;margin:10px 0 14px;line-height:1.05;max-width:760px;color:#fff}
+  .hero p{max-width:620px;color:#cdd6da;font-size:15px}
+  .hero .stats{display:flex;gap:34px;margin-top:28px;flex-wrap:wrap}
+  .hero .stat .v{font-family:'Hanken Grotesk';font-weight:300;font-size:30px;color:var(--gold2)}
+  .hero .stat .k{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--mist);margin-top:2px}
+
+  /* gate */
+  .gatewrap{margin-top:-34px;padding-bottom:10px}
+  .gate{background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow);
+        padding:26px 28px;display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap}
+  .gate .gtxt h3{font-size:20px;color:var(--navy)}
+  .gate .gtxt p{font-size:13px;color:var(--ink2);margin-top:3px;max-width:460px}
+  .gform{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+  .gform input{padding:12px 14px;border:1px solid var(--line);border-radius:9px;font-family:'Mulish';
+        font-size:14px;width:260px;color:var(--navy)}
+  .gform input:focus{outline:none;border-color:var(--gold)}
+  .gform button{padding:12px 22px;border:none;border-radius:9px;background:var(--navy);color:#fff;
+        font-family:'Mulish';font-weight:600;font-size:14px;cursor:pointer;letter-spacing:.02em}
+  .gform button:hover{background:var(--navy2)}
+  .gmsg{font-size:12px;margin-top:8px;width:100%}
+  .gmsg.err{color:var(--bad)} .gmsg.ok{color:var(--good)}
+
+  /* deals */
+  .deals{padding:40px 0 64px}
+  .sectitle{margin-bottom:20px}
+  .sectitle .label{display:block;margin-bottom:5px}
+  .sectitle h2{font-size:26px;color:var(--navy)}
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+  .deal{background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow);
+        overflow:hidden;display:flex;flex-direction:column;transition:transform .15s,box-shadow .15s}
+  .deal:hover{transform:translateY(-3px);box-shadow:0 6px 16px rgba(32,54,67,.12)}
+  .deal .top{background:var(--navy);color:#fff;padding:20px 22px}
+  .deal .top .st{font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold2);font-weight:700}
+  .deal .top h3{font-size:22px;margin:7px 0 3px;color:#fff;font-weight:400}
+  .deal .top .loc{font-size:12.5px;color:var(--mist)}
+  .deal .body{padding:18px 22px;flex:1}
+  .deal .kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:14px}
+  .deal .kpis .b .v{font-family:'Hanken Grotesk';font-weight:400;font-size:21px;color:var(--navy)}
+  .deal .kpis .b .v.gold{color:#b9912f}
+  .deal .kpis .b .k{font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:var(--slate);margin-top:2px}
+  .deal .desc{font-size:13px;color:var(--ink2);line-height:1.55}
+  .deal .cta{display:flex;align-items:center;justify-content:space-between;padding:15px 22px;border-top:1px solid var(--line)}
+  .deal .cta .go{font-weight:600;font-size:13px;color:var(--navy)}
+  .deal .cta .arr{color:var(--gold);font-weight:700}
+  .deal.locked{filter:grayscale(.3) opacity(.6);pointer-events:none}
+
+  .locknote{font-size:12.5px;color:var(--ink2);margin-bottom:16px;display:flex;align-items:center;gap:8px}
+  .locknote .dot{width:7px;height:7px;border-radius:50%;background:var(--gold)}
+
+  .foot{padding:24px 0 50px;color:var(--ink2);font-size:11px;line-height:1.65}
+  .foot .wrap{border-top:1px solid var(--line);padding-top:18px}
+
+  @media(max-width:860px){
+    .grid{grid-template-columns:1fr}
+    .hero h1{font-size:32px}
+    .gate{flex-direction:column;align-items:flex-start}
+  }
+</style>
+</head>
+<body>
+
+<div class="topbar"><div class="wrap">
+  <div class="brand">
+    <div class="mark"><b>F</b><s>S</s><i></i></div>
+    <div class="wordmark">FIRESIDE<span>STRATEGIES</span></div>
+  </div>
+  <div class="tag">Fireside Fund · Investor Portal</div>
+</div></div>
+
+<div class="hero"><div class="wrap">
+  <div class="label">Fireside Fund · Workforce Housing</div>
+  <h1>Stable income and asymmetric upside in the Southeast's fastest-growing markets.</h1>
+  <p>Fireside Strategies acquires stabilized, cash-flowing workforce housing in high-growth secondary markets — pairing durable day-one income with measured value-add upside.</p>
+  <div class="stats">
+    <div class="stat"><div class="v">2</div><div class="k">Active Opportunities</div></div>
+    <div class="stat"><div class="v">177</div><div class="k">Total Units</div></div>
+    <div class="stat"><div class="v">8%</div><div class="k">Preferred Return</div></div>
+  </div>
+</div></div>
+
+<div class="gatewrap"><div class="wrap">
+  <div class="gate" id="gate">
+    <div class="gtxt">
+      <h3 id="gate_h">Access the deal room</h3>
+      <p id="gate_p">Enter your email to view current Fireside Fund opportunities. We log access to keep investors updated on these deals.</p>
+    </div>
+    <div>
+      <form class="gform" id="gform">
+        <input type="email" id="email" placeholder="you@email.com" autocomplete="email" required>
+        <button type="submit" id="gbtn">View Deals</button>
+        <div class="gmsg" id="gmsg"></div>
+      </form>
+    </div>
+  </div>
+</div></div>
+
+<div class="deals"><div class="wrap">
+  <div class="sectitle"><span class="label">Current Opportunities</span><h2>Active Deals</h2></div>
+  <div class="locknote" id="locknote"><span class="dot"></span> Enter your email above to unlock the full investor dashboards.</div>
+  <div class="grid">
+
+    <a class="deal locked" id="card_i40" href="i40.html" data-deal="i40">
+      <div class="top">
+        <div class="st">Fundraising · I-40 Corridor</div>
+        <h3>Ashton Place + Terrace View</h3>
+        <div class="loc">Crossville &amp; Cookeville, Middle Tennessee</div>
+      </div>
+      <div class="body">
+        <div class="kpis">
+          <div class="b"><div class="v gold">~18%</div><div class="k">LP Net IRR</div></div>
+          <div class="b"><div class="v">2.64x</div><div class="k">LP Multiple</div></div>
+          <div class="b"><div class="v">87</div><div class="k">Units</div></div>
+        </div>
+        <div class="desc">A stabilized 87-unit, two-property workforce housing portfolio acquired at a ~7.5% in-place cap, with shared management and measured rent-growth upside. 7-year hold, 8% pref, 70/30 to a 2.5x LP MOIC.</div>
+      </div>
+      <div class="cta"><span class="go">Open investor dashboard</span><span class="arr">→</span></div>
+    </a>
+
+    <a class="deal locked" id="card_fs" href="four-seasons.html" data-deal="four-seasons">
+      <div class="top">
+        <div class="st">Active · Piedmont Triad</div>
+        <h3>Four Seasons Townhomes</h3>
+        <div class="loc">Greensboro, North Carolina</div>
+      </div>
+      <div class="body">
+        <div class="kpis">
+          <div class="b"><div class="v gold">~21%</div><div class="k">Deal IRR</div></div>
+          <div class="b"><div class="v">3.2x</div><div class="k">Equity Multiple</div></div>
+          <div class="b"><div class="v">90</div><div class="k">Units</div></div>
+        </div>
+        <div class="desc">A 90-unit value-add townhome community in Greensboro's growth corridor, acquired below replacement cost with NOI expansion through a targeted renovation and operational repositioning. Co-GP: Ginkgo Residential.</div>
+      </div>
+      <div class="cta"><span class="go">Open investor dashboard</span><span class="arr">→</span></div>
+    </a>
+
+  </div>
+</div></div>
+
+<div class="foot"><div class="wrap">
+  This portal is confidential and for informational purposes only. It does not constitute an offer to sell or a
+  solicitation to purchase an interest in Fireside Fund LP, which may be made only via a confidential private
+  placement memorandum. An investment is speculative and subject to risk of loss, including loss of principal.
+  © Fireside Strategies, LLC.
+</div></div>
+
+<script>
+  const SB_URL="https://mcaiysnapwdhjzqtuwfg.supabase.co";
+  const SB_KEY="sb_publishable_3OcwbyumPeOuZ5hdgRijvA_JUihnC96";
+
+  async function logAccess(email, deal){
+    try{
+      await fetch(SB_URL+"/rest/v1/deal_access_log",{
+        method:"POST",
+        headers:{"apikey":SB_KEY,"Authorization":"Bearer "+SB_KEY,
+                 "Content-Type":"application/json","Prefer":"return=minimal"},
+        body:JSON.stringify({email:email,deal:deal,user_agent:navigator.userAgent})
+      });
+    }catch(e){/* non-blocking: never trap the investor behind a logging error */}
+  }
+
+  const $=id=>document.getElementById(id);
+  const validEmail=e=>/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(e);
+  let unlocked=false, savedEmail="";
+
+  function unlock(email){
+    unlocked=true; savedEmail=email;
+    try{localStorage.setItem("fs_email",email);}catch(e){}
+    document.querySelectorAll(".deal").forEach(d=>d.classList.remove("locked"));
+    $("locknote").style.display="none";
+    $("gate_h").textContent="You're in — welcome";
+    $("gate_p").textContent="Signed in as "+email+". Click any deal below to open its full investor dashboard.";
+    $("gform").style.display="none";
+  }
+
+  // returning visitor
+  try{const saved=localStorage.getItem("fs_email");
+    if(saved&&validEmail(saved)){ $("email").value=saved; unlock(saved); }
+  }catch(e){}
+
+  $("gform").addEventListener("submit",function(ev){
+    ev.preventDefault();
+    const email=$("email").value.trim();
+    const msg=$("gmsg");
+    if(!validEmail(email)){msg.className="gmsg err";msg.textContent="Please enter a valid email address.";return;}
+    msg.className="gmsg ok";msg.textContent="Thanks — unlocking the deal room…";
+    logAccess(email,"home");
+    unlock(email);
+  });
+
+  // log which deal is opened, with the captured email
+  document.querySelectorAll(".deal").forEach(card=>{
+    card.addEventListener("click",function(){
+      if(unlocked&&savedEmail){ logAccess(savedEmail, card.getAttribute("data-deal")); }
+    });
+  });
+</script>
+</body>
+</html>
